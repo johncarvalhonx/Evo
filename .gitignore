@@ -14,8 +14,5 @@ bridge/obj/
 .vscode/
 .idea/
 
-# Mockup de referencia, fora do build
-EVO Multimedia UI.html
-
 *.local
 .DS_Store
