@@ -1,0 +1,41 @@
+<!--
+  EVO - marca "Sweep" (conceito 2a).
+  Duas formas e nenhuma letra: arco de bitola preenchendo do zero e agulha
+  saindo do cubo central.
+
+  Geometria: centro (512,545), raio 306, traco 104.
+  Arco de 135deg a 45deg no sentido horario (270deg de curso), preenchido
+  ate 290deg. Agulha em 225deg, parando antes da borda interna do arco.
+
+  Os tracos sao grossos de proposito: a 16px um traco fino vira menos de um
+  pixel e a marca empasta. Pelo mesmo motivo o trilho nao percorrido e mais
+  claro que o fundo, para as duas metades do arco continuarem distintas.
+-->
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="evo-bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#12245a" />
+      <stop offset="0.55" stop-color="#0a1233" />
+      <stop offset="1" stop-color="#050a1c" />
+    </linearGradient>
+
+    <!-- Vai do azul da marca, no zero, ao azul claro no fim do curso. -->
+    <linearGradient id="evo-sweep" x1="295.62" y1="761.38" x2="616.66" y2="257.46"
+      gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1c4fd6" />
+      <stop offset="1" stop-color="#8ec9ff" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="232" fill="url(#evo-bg)" />
+
+  <g fill="none" stroke-linecap="round" stroke-width="104">
+    <!-- Curso total -->
+    <path d="M295.62 761.38 A306 306 0 1 1 728.38 761.38" stroke="#3a4870" />
+    <!-- Curso percorrido -->
+    <path d="M295.62 761.38 A306 306 0 0 1 616.66 257.46" stroke="url(#evo-sweep)" />
+  </g>
+
+  <path d="M512 545 L366.34 399.34" stroke="#f2f6ff" stroke-linecap="round" stroke-width="58" />
+  <circle cx="512" cy="545" r="60" fill="#f2f6ff" />
+</svg>
