@@ -1,0 +1,1006 @@
+/* ==========================================================================
+   EVO - tokens de design extraidos de "EVO Multimedia UI.html"
+   Palco fixo de 1920x1080 escalado por zoom, entao todo valor aqui e px
+   do mockup e nao precisa ser reinterpretado por resolucao.
+   ========================================================================== */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: block;
+  src: url("./fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: block;
+  src: url("./fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: block;
+  src: url("./fonts/sora-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: block;
+  src: url("./fonts/sora-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Registrado para que o arco do orbe possa ser animado: sem isso o
+   conic-gradient salta de um valor a outro a cada amostra. */
+@property --evo-arc {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* Raio do halo de toque (.tap::after). Registrado pelo mesmo motivo do arco:
+   custom property sem tipo nao interpola, entao o gradiente saltaria de zero
+   ao tamanho final em vez de se abrir. */
+@property --evo-tap-r {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+/*
+   Tema: os tokens abaixo definem a paleta escura (padrao, sem atributo).
+   `[data-theme="light"]`, logo depois, redefine o mesmo conjunto de nomes
+   para a paleta clara — nenhum componente decide cor por tema, so consome
+   a variavel. `--evo-ink-rgb` e `--evo-surface-rgb` sao os dois tokens que
+   fazem esse trabalho: guardam o triplo R,G,B (sem alpha) por tras de
+   `--evo-ink`/painel de vidro, para que `rgba(var(--evo-X-rgb), A)` monte a
+   cor certa com qualquer opacidade sem duplicar um bloco de CSS por tema.
+   `--evo-surface-rgb` e a tinta dos paineis translucidos: branco sobre o
+   fundo escuro, tinta escura sobre o fundo claro — o mesmo "vidro fosco"
+   dos dois lados, so invertido.
+*/
+:root {
+  /* Fundo e texto */
+  --evo-void: #03081a;
+  --evo-void-rgb: 3, 8, 26;
+  --evo-ink: #eaf1ff;
+  --evo-ink-rgb: 234, 241, 255;
+  --evo-ink-70: rgba(234, 241, 255, 0.7);
+  --evo-ink-62: rgba(234, 241, 255, 0.62);
+  --evo-ink-60: rgba(234, 241, 255, 0.6);
+  --evo-ink-55: rgba(234, 241, 255, 0.55);
+  --evo-ink-50: rgba(234, 241, 255, 0.5);
+  --evo-ink-45: rgba(234, 241, 255, 0.45);
+  --evo-ink-42: rgba(234, 241, 255, 0.42);
+
+  /* Tinta neutra dos paineis, bordas e traços — nao e a mesma variavel do
+     texto de proposito: no tema claro o texto vai quase preto e os paineis
+     ficam um pouco mais azulados, para nao lerem como cinza-chumbo. */
+  --evo-surface-rgb: 255, 255, 255;
+
+  /* Acentos por dominio. As variantes "-text" sao para texto solto sobre um
+     painel (nao sobre a propria cor de destaque): no escuro, pastel sobre
+     fundo escuro; no claro, a mesma familia de cor mas saturada o bastante
+     para ler sobre branco. Preenchimentos de barra/grafico continuam na cor
+     base, literal, nos dois temas — uma linha azul num grafico e normal em
+     qualquer fundo. */
+  --evo-cpu: #5ab0ff;
+  --evo-cpu-text: #8ec9ff;
+  --evo-gpu: #8f9dff;
+  --evo-gpu-text: #b3b9ff;
+  --evo-mem: #4fd6e6;
+  --evo-mem-text: #8ae7f2;
+  --evo-warn: #ffb747;
+  --evo-warn-text: #ffce85;
+  --evo-danger: #ff5d8f;
+  --evo-danger-text: #ffc2d5;
+  --evo-chrome: #cfe6ff;
+
+  /* Marca (Mark.tsx): o bloco de cantos redondos do cabecalho. E a unica
+     peca da interface que tambem existe fora dela (o icone do Windows, em
+     `src-tauri/icon.svg`), entao no escuro os valores sao os mesmos daquele
+     arquivo. No claro o bloco vira branco: como cartao, e nao como recorte
+     escuro, ele acompanha os paineis de vidro em vez de furar a tela. O que
+     inverte junto e a tinta da agulha (quase branca sobre azul-noite, azul
+     profunda sobre branco) e o trilho nao percorrido do arco, que precisa
+     continuar mais claro que o fundo dos dois lados. */
+  --evo-mark-bg-1: #1c3f92;
+  --evo-mark-bg-2: #0d1c4d;
+  --evo-mark-bg-3: #060d24;
+  --evo-mark-edge: rgba(255, 255, 255, 0.13);
+  --evo-mark-track: #3a4870;
+  --evo-mark-sweep-1: #2b5cff;
+  --evo-mark-sweep-2: #8fd0ff;
+  --evo-mark-ink: #f2f6ff;
+  --evo-mark-glow: 0 0 24px rgba(77, 163, 255, 0.42);
+  /* A variante `glyph` pousa sobre arte que ja existe (a esfera do splash),
+     entao o trilho dela e translucido em vez de solido como o do bloco. */
+  --evo-mark-glyph-track: rgba(255, 255, 255, 0.16);
+
+  /* Splash (Boot.tsx). Tem paleta propria porque nao e feito de paineis de
+     vidro: e uma cena, com fundo, esfera e luz proprios. */
+  --evo-boot-void: #02060f;
+  --evo-boot-bg: radial-gradient(900px 900px at 50% 46%, rgba(60, 130, 255, 0.32), transparent 66%),
+    linear-gradient(180deg, #050d24, #01040c);
+  --evo-boot-dot: rgba(255, 255, 255, 0.05);
+  --evo-boot-ring: rgba(255, 255, 255, 0.08);
+  --evo-boot-ring-soft: rgba(255, 255, 255, 0.06);
+  --evo-boot-spin: rgba(124, 196, 255, 0.9);
+  --evo-boot-orb: radial-gradient(
+    circle at 36% 28%,
+    rgba(255, 255, 255, 0.3),
+    rgba(86, 150, 255, 0.2) 42%,
+    rgba(6, 18, 52, 0.96) 76%
+  );
+  --evo-boot-orb-shadow: inset 0 0 80px rgba(120, 180, 255, 0.28), 0 30px 80px rgba(0, 0, 0, 0.6);
+  --evo-boot-title: 0 6px 40px rgba(90, 160, 255, 0.6);
+  --evo-boot-rail: rgba(255, 255, 255, 0.1);
+  --evo-boot-fill: linear-gradient(90deg, #2b5cff, #8fd0ff);
+  --evo-boot-shimmer: rgba(255, 255, 255, 0.55);
+  --evo-boot-faint: rgba(234, 241, 255, 0.28);
+
+  /* Esfera dos orbes (Orb.tsx). O modelo e uma fonte de luz unica no alto a
+     esquerda, e todas as camadas obedecem a essa direcao: `lit` onde a luz
+     bate, `core` no meio do corpo, `shade` no lado oposto. Trocar de tema
+     troca o *material* da esfera (vidro escuro <-> vidro leitoso), nunca a
+     direcao da luz. */
+  --evo-cpu-lit: #2a5aa8;
+  --evo-cpu-core: #0a1a45;
+  --evo-cpu-shade: #03081a;
+  --evo-gpu-lit: #4342a4;
+  --evo-gpu-core: #13154a;
+  --evo-gpu-shade: #05061c;
+  --evo-mem-lit: #1a7a92;
+  --evo-mem-core: #07253f;
+  --evo-mem-shade: #020d1a;
+
+  /* Iluminacao, comum aos tres orbes: brilho especular, contorno na borda
+     oposta a luz, terminador (passagem de luz para sombra), preenchimento
+     ambiente do lado aceso e a sombra projetada. */
+  --evo-orb-sheen: rgba(255, 255, 255, 0.5);
+  --evo-orb-edge: rgba(190, 220, 255, 0.28);
+  --evo-orb-rim: rgba(160, 205, 255, 0.9);
+  --evo-orb-shadow: rgba(0, 0, 0, 0.6);
+  --evo-orb-fill: rgba(255, 255, 255, 0.12);
+  --evo-orb-drop: rgba(0, 0, 0, 0.5);
+
+  /* Vidro: montado a partir de --evo-surface-rgb, entao acompanha o tema
+     sem precisar de um bloco proprio no claro. */
+  --evo-glass: linear-gradient(
+    180deg,
+    rgba(var(--evo-surface-rgb), 0.1),
+    rgba(var(--evo-surface-rgb), 0.035)
+  );
+  --evo-glass-border: rgba(var(--evo-surface-rgb), 0.1);
+  --evo-glass-inset: inset 0 1px 0 rgba(var(--evo-surface-rgb), 0.16);
+  --evo-glass-drop: 0 24px 48px rgba(0, 0, 0, 0.35);
+
+  /* Botao: a mesma peca de vidro do resto da interface, so que menor e com
+     estados. Montada em --evo-surface-rgb, entao a classe .btn serve nos dois
+     temas; o que muda por tema e o fio de luz de cima (branco no claro) e a
+     sombra projetada (preta no escuro, azulada no claro). */
+  --evo-btn-face: linear-gradient(
+    180deg,
+    rgba(var(--evo-surface-rgb), 0.13),
+    rgba(var(--evo-surface-rgb), 0.05)
+  );
+  --evo-btn-border: rgba(var(--evo-surface-rgb), 0.13);
+  --evo-btn-inset: inset 0 1px 0 rgba(var(--evo-surface-rgb), 0.16);
+  --evo-btn-drop: 0 10px 22px rgba(0, 0, 0, 0.28);
+  /* Apertado: em vez de sombra por baixo, sombra por dentro. */
+  --evo-btn-sunk: inset 0 3px 10px rgba(0, 0, 0, 0.32);
+
+  --evo-btn-on-face: linear-gradient(160deg, rgba(90, 176, 255, 0.42), rgba(43, 92, 255, 0.18));
+  --evo-btn-on-border: rgba(140, 190, 255, 0.42);
+  --evo-btn-on-glow: 0 0 26px rgba(77, 163, 255, 0.28);
+
+  --evo-btn-danger-face: linear-gradient(180deg, rgba(255, 93, 143, 0.22), rgba(255, 93, 143, 0.08));
+  --evo-btn-danger-border: rgba(255, 93, 143, 0.32);
+
+  /* Botao solido de destaque (o play grande). Cor literal nos dois temas: e
+     uma peca acesa, nao uma superficie que reage ao fundo. */
+  --evo-btn-accent-face: linear-gradient(160deg, #7cc4ff, #2b5cff);
+  --evo-btn-accent-glow: 0 0 40px rgba(77, 163, 255, 0.6);
+  --evo-btn-accent-sunk: inset 0 3px 12px rgba(4, 16, 46, 0.4);
+
+  /* Resposta ao toque. Sao camadas de luz por cima do fundo do botao, entao
+     clareiam no escuro e escurecem no claro sem precisar de um valor por
+     tema: --evo-surface-rgb ja e branco de um lado e tinta escura do outro. */
+  --evo-tap-hover: rgba(var(--evo-surface-rgb), 0.09);
+  --evo-tap-hold: rgba(var(--evo-surface-rgb), 0.16);
+  --evo-tap-halo: rgba(var(--evo-surface-rgb), 0.42);
+  --evo-tap-lift: brightness(1.1);
+  --evo-tap-push: brightness(1.22);
+
+  /* Fontes */
+  --evo-sans: Sora, system-ui, sans-serif;
+  --evo-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Fundos por tela */
+  --evo-bg-simple: radial-gradient(
+      1300px 780px at 16% -12%,
+      rgba(70, 140, 255, 0.45),
+      transparent 62%
+    ),
+    radial-gradient(1000px 620px at 92% 112%, rgba(255, 93, 143, 0.16), transparent 62%),
+    radial-gradient(1600px 1000px at 50% 128%, rgba(18, 58, 158, 0.55), transparent 70%),
+    linear-gradient(160deg, #071238 0%, #040a1f 56%, #02060f 100%);
+  --evo-bg-grid: radial-gradient(
+      1100px 700px at 78% -14%,
+      rgba(70, 140, 255, 0.34),
+      transparent 62%
+    ),
+    radial-gradient(900px 700px at 8% 108%, rgba(79, 214, 230, 0.12), transparent 62%),
+    linear-gradient(165deg, #08143c 0%, #040b20 58%, #02060f 100%);
+
+  /* Aurora: fundo animado comum a todas as telas (ver .evo-aurora abaixo).
+     No escuro as manchas clareiam o fundo (`screen`); no claro elas o
+     tingem em vez de estoura-lo para branco (`multiply`). */
+  --evo-aurora-blend: screen;
+  --evo-aurora-1: rgba(70, 140, 255, 0.4);
+  --evo-aurora-2: rgba(150, 130, 255, 0.32);
+  --evo-aurora-3: rgba(79, 214, 230, 0.26);
+
+  /* Cartao do pop-up de notificacao: opaco o bastante para ler por cima de
+     qualquer tela, entao nao segue --evo-surface-rgb (que e pensado para
+     paineis translucidos, nao para flutuar por cima de tudo). */
+  --evo-toast-warn: linear-gradient(160deg, rgba(74, 45, 18, 0.96), rgba(10, 16, 36, 0.96));
+  --evo-toast-info: linear-gradient(160deg, rgba(16, 34, 80, 0.96), rgba(6, 12, 32, 0.96));
+
+  /* Painel rapido: cortina por tras e a folha em si. Como o toast, opacos
+     de proposito, entao ganham tokens proprios em vez de --evo-surface-rgb. */
+  --evo-scrim: rgba(2, 6, 15, 0.72);
+  --evo-sheet: linear-gradient(180deg, rgba(12, 24, 60, 0.92), rgba(4, 10, 28, 0.92));
+}
+
+:root[data-theme="light"] {
+  --evo-void: #eef2fb;
+  --evo-void-rgb: 238, 242, 251;
+  --evo-ink: #0c1526;
+  --evo-ink-rgb: 12, 21, 38;
+  --evo-ink-70: rgba(12, 21, 38, 0.7);
+  --evo-ink-62: rgba(12, 21, 38, 0.62);
+  --evo-ink-60: rgba(12, 21, 38, 0.6);
+  --evo-ink-55: rgba(12, 21, 38, 0.55);
+  --evo-ink-50: rgba(12, 21, 38, 0.5);
+  --evo-ink-45: rgba(12, 21, 38, 0.45);
+  --evo-ink-42: rgba(12, 21, 38, 0.42);
+
+  --evo-surface-rgb: 21, 39, 82;
+
+  --evo-cpu-text: #175ecf;
+  --evo-gpu-text: #5457c9;
+  --evo-mem-text: #0c8698;
+  --evo-warn-text: #b0620a;
+  --evo-danger-text: #c22a5e;
+  --evo-chrome: #1c4fd6;
+
+  /* Bloco branco. O gradiente e quase plano de proposito: um degrade forte
+     num quadrado de 34px vira sujeira. O arco perde o azul claro do fim do
+     curso, que sobre branco desaparecia, e passa a ir do azul da marca a um
+     azul medio, ainda distinguindo as duas metades do arco. */
+  --evo-mark-bg-1: #ffffff;
+  --evo-mark-bg-2: #f5f8ff;
+  --evo-mark-bg-3: #e7eefb;
+  --evo-mark-edge: rgba(21, 39, 82, 0.12);
+  --evo-mark-track: #ccd8ef;
+  --evo-mark-sweep-1: #1c4fd6;
+  --evo-mark-sweep-2: #5cb8ff;
+  --evo-mark-ink: #10203f;
+  /* Halo azul so faz sentido sobre fundo escuro; no claro o bloco branco
+     precisa e de apoio, senao ele se dissolve na tela igualmente clara. */
+  --evo-mark-glow: 0 8px 18px rgba(16, 24, 55, 0.16);
+  --evo-mark-glyph-track: rgba(21, 39, 82, 0.14);
+
+  /* Splash claro. A esfera segue o mesmo material dos orbes no claro (vidro
+     leitoso, luz no alto a esquerda) em vez de virar um disco branco, e o
+     halo do titulo cai bastante: sobre fundo claro um brilho forte nao le
+     como luz, so borra a letra. */
+  --evo-boot-void: #eef2fb;
+  --evo-boot-bg: radial-gradient(900px 900px at 50% 46%, rgba(70, 140, 255, 0.16), transparent 66%),
+    linear-gradient(180deg, #f6f9ff, #e3ebf8);
+  --evo-boot-dot: rgba(21, 39, 82, 0.07);
+  --evo-boot-ring: rgba(21, 39, 82, 0.1);
+  --evo-boot-ring-soft: rgba(21, 39, 82, 0.07);
+  --evo-boot-spin: rgba(28, 79, 214, 0.8);
+  --evo-boot-orb: radial-gradient(circle at 36% 28%, #ffffff, #dbe9ff 42%, #a9c3e8 76%);
+  --evo-boot-orb-shadow: inset 0 0 80px rgba(255, 255, 255, 0.55),
+    0 30px 80px rgba(32, 66, 120, 0.22);
+  --evo-boot-title: 0 6px 30px rgba(70, 140, 255, 0.3);
+  --evo-boot-rail: rgba(21, 39, 82, 0.12);
+  --evo-boot-fill: linear-gradient(90deg, #1c4fd6, #5cb8ff);
+  --evo-boot-shimmer: rgba(255, 255, 255, 0.7);
+  --evo-boot-faint: rgba(12, 21, 38, 0.32);
+
+  --evo-cpu-lit: #f4f9ff;
+  --evo-cpu-core: #cfe3ff;
+  --evo-cpu-shade: #82a9de;
+  --evo-gpu-lit: #f7f6ff;
+  --evo-gpu-core: #dadaff;
+  --evo-gpu-shade: #9898da;
+  --evo-mem-lit: #f0feff;
+  --evo-mem-core: #c6f3f8;
+  --evo-mem-shade: #70c0cd;
+
+  /* Esfera clara: a sombra e um azul profundo, nao preto, senao o vidro
+     leitoso vira cinza sujo. O contorno vira branco, como luz de ambiente
+     batendo na borda. */
+  --evo-orb-sheen: rgba(255, 255, 255, 0.95);
+  --evo-orb-edge: rgba(255, 255, 255, 0.85);
+  /* Azulado, nao branco: no claro um contorno branco cai exatamente onde a
+     sombra devia ser mais funda e apaga o volume que ela acabou de criar. */
+  --evo-orb-rim: rgba(226, 239, 255, 0.6);
+  --evo-orb-shadow: rgba(28, 60, 115, 0.5);
+  /* Mais baixo que no escuro de proposito: com muito preenchimento a esfera
+     clara lava por inteiro e volta a parecer um disco. */
+  --evo-orb-fill: rgba(255, 255, 255, 0.3);
+  --evo-orb-drop: rgba(32, 66, 120, 0.22);
+
+  --evo-glass-drop: 0 20px 40px rgba(16, 24, 55, 0.16);
+
+  /* No claro o fio de luz de cima e branco, nao tinta: com --evo-surface-rgb
+     ele viraria um risco escuro e o botao leria como afundado o tempo todo. */
+  --evo-btn-inset: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --evo-btn-drop: 0 10px 20px rgba(16, 24, 55, 0.12);
+  --evo-btn-sunk: inset 0 3px 9px rgba(16, 24, 55, 0.16);
+  --evo-btn-on-glow: 0 0 22px rgba(77, 163, 255, 0.22);
+
+  /* Apertar escurece em vez de clarear: no claro, clarear lava o botao. Em
+     compensacao as camadas entram bem mais fracas: a mesma opacidade que vira
+     um brilho bonito sobre fundo escuro vira um borrao de tinta sobre branco. */
+  --evo-tap-hover: rgba(var(--evo-surface-rgb), 0.06);
+  --evo-tap-hold: rgba(var(--evo-surface-rgb), 0.1);
+  --evo-tap-halo: rgba(var(--evo-surface-rgb), 0.2);
+  --evo-tap-lift: brightness(1.02);
+  --evo-tap-push: brightness(0.97);
+
+  --evo-bg-simple: radial-gradient(
+      1300px 780px at 16% -12%,
+      rgba(70, 140, 255, 0.22),
+      transparent 62%
+    ),
+    radial-gradient(1000px 620px at 92% 112%, rgba(255, 93, 143, 0.08), transparent 62%),
+    radial-gradient(1600px 1000px at 50% 128%, rgba(150, 180, 255, 0.4), transparent 70%),
+    linear-gradient(160deg, #f4f7fd 0%, #eaf0fb 56%, #dfe7f7 100%);
+  --evo-bg-grid: radial-gradient(
+      1100px 700px at 78% -14%,
+      rgba(70, 140, 255, 0.18),
+      transparent 62%
+    ),
+    radial-gradient(900px 700px at 8% 108%, rgba(79, 214, 230, 0.12), transparent 62%),
+    linear-gradient(165deg, #f4f7fd 0%, #eaf0fb 58%, #dfe7f7 100%);
+
+  --evo-aurora-blend: multiply;
+  --evo-aurora-1: rgba(70, 140, 255, 0.16);
+  --evo-aurora-2: rgba(150, 130, 255, 0.14);
+  --evo-aurora-3: rgba(79, 214, 230, 0.14);
+
+  --evo-toast-warn: linear-gradient(160deg, rgba(255, 248, 235, 0.97), rgba(255, 255, 255, 0.97));
+  --evo-toast-info: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(240, 245, 255, 0.97));
+
+  --evo-scrim: rgba(10, 16, 34, 0.35);
+  --evo-sheet: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(238, 243, 252, 0.96));
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--evo-void);
+  color: var(--evo-ink);
+  font-family: var(--evo-sans);
+  /* App de painel: nada de selecionar texto, arrastar imagem ou menu nativo. */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Palco: o design vive em 1920x1080 e e escalado para caber no monitor real.
+   -------------------------------------------------------------------------- */
+.evo-viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--evo-void);
+}
+
+.evo-stage {
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  color: var(--evo-ink);
+  font-family: var(--evo-sans);
+  zoom: var(--evo-scale, 1);
+}
+
+/* Camadas de fundo comuns a todas as telas */
+.evo-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.evo-bg--simple {
+  background: var(--evo-bg-simple);
+}
+.evo-bg--grid {
+  background: var(--evo-bg-grid);
+}
+
+.evo-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(var(--evo-surface-rgb), 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(1250px 720px at 50% 42%, #000, transparent 78%);
+  mask-image: radial-gradient(1250px 720px at 50% 42%, #000, transparent 78%);
+}
+
+.evo-mesh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(var(--evo-surface-rgb), 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--evo-surface-rgb), 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.evo-horizon {
+  position: absolute;
+  left: -10%;
+  top: 54%;
+  width: 120%;
+  height: 220px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(150, 200, 255, 0.15),
+    transparent
+  );
+  filter: blur(40px);
+  rotate: -4deg;
+}
+
+/* --------------------------------------------------------------------------
+   Aurora: fundo animado por tras de toda tela. Tres manchas radiais grandes,
+   com blur fixo (nao animado) e movidas so por translate/opacity — a mesma
+   regra do resto da coreografia, aplicada ao plano de fundo. `mix-blend-mode`
+   e quem faz a mesma mancha clarear no escuro e tingir no claro.
+   -------------------------------------------------------------------------- */
+.evo-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: var(--evo-aurora-blend);
+}
+
+.evo-aurora__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  will-change: translate, opacity;
+}
+
+.evo-aurora__blob--a {
+  left: -18%;
+  top: -22%;
+  width: 62%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--evo-aurora-1), transparent 70%);
+  animation: evo-aurora-a 34s ease-in-out infinite alternate;
+}
+
+.evo-aurora__blob--b {
+  right: -16%;
+  top: 4%;
+  width: 68%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--evo-aurora-2), transparent 70%);
+  animation: evo-aurora-b 41s ease-in-out infinite alternate;
+  animation-delay: -12s;
+}
+
+.evo-aurora__blob--c {
+  left: 24%;
+  bottom: -28%;
+  width: 64%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--evo-aurora-3), transparent 72%);
+  animation: evo-aurora-c 47s ease-in-out infinite alternate;
+  animation-delay: -26s;
+}
+
+@keyframes evo-aurora-a {
+  from {
+    translate: 0 0;
+    opacity: 0.85;
+  }
+  to {
+    translate: 4% 3%;
+    opacity: 1;
+  }
+}
+
+@keyframes evo-aurora-b {
+  from {
+    translate: 0 0;
+    opacity: 0.7;
+  }
+  to {
+    translate: -5% 4%;
+    opacity: 0.95;
+  }
+}
+
+@keyframes evo-aurora-c {
+  from {
+    translate: 0 0;
+    opacity: 0.8;
+  }
+  to {
+    translate: 3% -5%;
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Primitivas
+   -------------------------------------------------------------------------- */
+.glass {
+  background: var(--evo-glass);
+  border: 1px solid var(--evo-glass-border);
+  box-shadow: var(--evo-glass-inset), var(--evo-glass-drop);
+  border-radius: 28px;
+}
+
+.mono {
+  font-family: var(--evo-mono);
+  /* Numeros de largura fixa: leitura que nao "treme" a cada atualizacao. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sem text-transform de proposito: o rotulo ja vem escrito como deve
+   aparecer, senao "LAST 60 s" viraria "LAST 60 S". */
+.label {
+  font-family: var(--evo-mono);
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  color: var(--evo-ink-45);
+}
+
+/* --------------------------------------------------------------------------
+   Toque
+   Alvo de 52px no palco 1920x1080 e tres camadas de resposta: a peca afunda,
+   um vidro fino acende sob o ponteiro e um halo se abre a partir do ponto
+   exato em que o dedo encostou. As duas camadas de luz sao pseudo-elementos
+   com `z-index: -1`, entao passam por cima do fundo do proprio botao e por
+   baixo do icone e do rotulo, sem disputar o `background` que cada botao
+   define no estilo inline.
+   -------------------------------------------------------------------------- */
+.tap {
+  position: relative;
+  /* Sem isolar, o pseudo de z-index negativo escaparia para tras do botao. */
+  isolation: isolate;
+  min-width: 52px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 200ms ease,
+    translate 260ms cubic-bezier(0.22, 0.9, 0.26, 1),
+    box-shadow 260ms ease,
+    background 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.tap::before,
+.tap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Copia o raio do proprio botao, que quase sempre vem do estilo inline. */
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Camada de estado: acende no hover e reforca enquanto o botao esta apertado. */
+.tap::before {
+  background: var(--evo-tap-hover);
+  transition:
+    opacity 220ms ease,
+    background 220ms ease;
+}
+
+/* Halo. `--evo-tap-x/y` saem do press.ts, com o centro como reserva para quem
+   chegar sem ponteiro. A elipse e medida em % da propria caixa, entao o mesmo
+   gradiente cobre o botao redondo de 52px e o cartao de 300px sem ajuste. */
+.tap::after {
+  background: radial-gradient(
+    ellipse var(--evo-tap-r) var(--evo-tap-r) at var(--evo-tap-x, 50%) var(--evo-tap-y, 50%),
+    var(--evo-tap-halo),
+    rgba(var(--evo-surface-rgb), 0) 100%
+  );
+}
+
+.tap[data-press]::after {
+  animation: evo-tap-halo 560ms;
+}
+
+/* Duas fases, com o raio declarado nos tres quadros para nao depender de como
+   o navegador aplica a curva a uma propriedade que atravessa intervalos: abre
+   depressa e quase sem perder luz (ate 40%), depois dissipa. Amarrar o brilho
+   a mesma curva do raio, num quadro so, faria o halo sumir antes de terminar
+   de abrir e o toque leria como um piscar. */
+@keyframes evo-tap-halo {
+  0% {
+    --evo-tap-r: 0%;
+    opacity: 0.9;
+    animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1);
+  }
+  40% {
+    --evo-tap-r: 95%;
+    opacity: 0.7;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    --evo-tap-r: 145%;
+    opacity: 0;
+  }
+}
+
+/* Pressionar responde no ato; soltar relaxa no tempo da transicao acima. */
+.tap:active {
+  filter: var(--evo-tap-push);
+  translate: 0 2px;
+  transition-duration: 60ms;
+}
+
+.tap:active::before {
+  background: var(--evo-tap-hold);
+  opacity: 1;
+  transition-duration: 60ms;
+}
+
+/* So onde ha ponteiro de verdade: em touch, hover gruda no ultimo toque.
+   `:active` e repetido depois de `:hover` de proposito: mesma especificidade,
+   entao sem isso o hover (que tambem vale enquanto se aperta) venceria e o
+   botao subiria em vez de afundar. */
+@media (hover: hover) {
+  .tap:hover {
+    filter: var(--evo-tap-lift);
+    translate: 0 -1px;
+  }
+  .tap:hover::before {
+    opacity: 1;
+  }
+  .tap:active {
+    filter: var(--evo-tap-push);
+    translate: 0 2px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Superficie de botao
+   Classe em vez de estilo inline por botao: assim hover, toque, estado ligado
+   e tema entram de graca em qualquer alvo novo, e a geometria (tamanho, raio)
+   continua sendo decisao de quem usa.
+   -------------------------------------------------------------------------- */
+.btn {
+  border-radius: 18px;
+  background: var(--evo-btn-face);
+  border: 1px solid var(--evo-btn-border);
+  box-shadow: var(--evo-btn-inset), var(--evo-btn-drop);
+}
+
+.btn--circle {
+  border-radius: 50%;
+}
+
+/* Sem sombra projetada: para botoes empilhados dentro de um painel, onde a
+   sombra de cada um sujaria o vizinho de baixo. */
+.btn--flat {
+  box-shadow: var(--evo-btn-inset);
+}
+
+/* Grupo de opcoes exclusivas: o item so ganha superficie quando escolhido,
+   entao a variante e apenas o alvo neutro. Vem antes de .btn--on de proposito:
+   mesma especificidade, e o estado ligado precisa vencer o fundo transparente. */
+.btn--seg {
+  border-radius: 14px;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+/* Um degrau acima do vidro padrao, sem virar destaque de cor: e o botao de
+   casa, no meio do trio, que precisa se distinguir dos vizinhos. */
+.btn--strong {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--evo-surface-rgb), 0.2),
+    rgba(var(--evo-surface-rgb), 0.08)
+  );
+  border-color: rgba(var(--evo-surface-rgb), 0.2);
+}
+
+.btn--on {
+  background: var(--evo-btn-on-face);
+  border-color: var(--evo-btn-on-border);
+  box-shadow: var(--evo-btn-inset), var(--evo-btn-on-glow);
+}
+
+.btn--danger {
+  background: var(--evo-btn-danger-face);
+  border-color: var(--evo-btn-danger-border);
+  color: var(--evo-danger-text);
+}
+
+/* `border: none`, e nao uma borda transparente: 1px transparente por cima de
+   um fundo em degrade deixa um anel lavado na circunferencia, porque o
+   antialias da curva e aplicado duas vezes (uma no recorte do fundo, outra na
+   borda) e sobra pixel com alpha pela metade. Some so no tema escuro? Nao: no
+   claro fica ainda mais visivel, e foi assim que apareceu. */
+.btn--accent {
+  background: var(--evo-btn-accent-face);
+  border: none;
+  box-shadow: var(--evo-btn-accent-glow);
+}
+
+/* Interruptor: aqui quem responde ao toque e o polegar, que encolhe enquanto
+   o dedo esta em cima. As camadas de luz saem de cena porque o alvo e maior
+   que a trilha (para garantir os 52px de toque): elas apareceriam como uma
+   moldura cinza sobrando em volta do interruptor. */
+.evo-switch::before,
+.evo-switch::after {
+  display: none;
+}
+
+.evo-switch__thumb {
+  transition:
+    translate 220ms cubic-bezier(0.3, 0.8, 0.3, 1),
+    scale 160ms ease,
+    background 220ms ease;
+}
+
+.evo-switch:active .evo-switch__thumb {
+  scale: 0.86;
+}
+
+/* Apertado: a sombra de baixo vira sombra de dentro. Precisa reescrever a
+   lista inteira porque box-shadow nao acumula entre regras, e vem depois das
+   variantes para valer tambem quando o botao esta ligado. */
+.tap.btn:active {
+  box-shadow: var(--evo-btn-inset), var(--evo-btn-sunk);
+}
+
+.tap.btn--accent:active {
+  box-shadow: var(--evo-btn-accent-glow), var(--evo-btn-accent-sunk);
+}
+
+/* --------------------------------------------------------------------------
+   Animacoes
+   -------------------------------------------------------------------------- */
+@keyframes eqbar {
+  0%,
+  100% {
+    scale: 1 0.18;
+  }
+  50% {
+    scale: 1 1;
+  }
+}
+
+@keyframes bootspin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes bootpulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Texto de midia rolando (Marquee.tsx). O deslocamento e a duracao vem do
+   componente, que mede o texto: aqui fica so a forma do ciclo, com uma pausa
+   no comeco para dar tempo de ler antes de andar. */
+@keyframes evo-marquee {
+  0%,
+  14% {
+    translate: 0 0;
+  }
+  100% {
+    translate: calc(var(--evo-marquee-shift) * -1) 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    translate: -120% 0;
+  }
+  100% {
+    translate: 320% 0;
+  }
+}
+
+@keyframes evo-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Coreografia de navegacao
+   Regra da casa: so opacity e translate. Scale re-rasteriza as camadas com
+   blur e sombra (orbes, horizonte) e backdrop-filter animado trava o
+   compositor; translate e opacity ficam inteiros na GPU.
+   -------------------------------------------------------------------------- */
+.evo-view {
+  position: absolute;
+  inset: 0;
+  animation: evo-view-in 300ms cubic-bezier(0.22, 0.9, 0.26, 1) both;
+}
+
+.evo-boot-shell {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+}
+
+.evo-boot-shell--leave {
+  animation: evo-fade-out 540ms ease both;
+  pointer-events: none;
+}
+
+/* Colunas das telas internas entram em cascata curta. */
+.evo-frame-body > * {
+  animation: evo-rise-in 440ms cubic-bezier(0.22, 0.9, 0.26, 1) both;
+}
+.evo-frame-body > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+.evo-frame-body > *:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+@keyframes evo-view-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes evo-rise-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes evo-drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes evo-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes evo-sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 -32px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes evo-sheet-out {
+  to {
+    opacity: 0;
+    translate: 0 -20px;
+  }
+}
+
+/* Pop-up de notificacao: entra deslizando da direita, sai pelo mesmo lado.
+   So translate e opacity, como todo o resto da coreografia. */
+@keyframes evo-toast-in {
+  from {
+    opacity: 0;
+    translate: 40px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes evo-toast-out {
+  to {
+    opacity: 0;
+    translate: 34px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

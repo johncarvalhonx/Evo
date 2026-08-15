@@ -1,0 +1,22 @@
+<!--
+  EVO - marca "Sweep", variante para tamanhos pequenos (16 a 24px).
+
+  Mesma silhueta do icon.svg, com tres ajustes que so importam quando a
+  marca vira um punhado de pixels:
+    - cores chapadas: um gradiente de 16px vira uma cor media so;
+    - tracos mais grossos e menos margem, para o arco sobreviver;
+    - trilho bem mais claro, senao as duas metades do arco viram uma mancha.
+
+  Renderizado em 1024 e reduzido; alimenta so as entradas pequenas do .ico.
+-->
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" rx="232" fill="#0c1738" />
+
+  <g fill="none" stroke-linecap="round" stroke-width="132">
+    <path d="M278.65 763.35 A330 330 0 1 1 745.35 763.35" stroke="#4a5a86" />
+    <path d="M278.65 763.35 A330 330 0 0 1 624.87 219.90" stroke="#4d8dff" />
+  </g>
+
+  <path d="M512 530 L360 378" stroke="#ffffff" stroke-linecap="round" stroke-width="76" />
+  <circle cx="512" cy="530" r="78" fill="#ffffff" />
+</svg>

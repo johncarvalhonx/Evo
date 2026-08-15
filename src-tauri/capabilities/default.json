@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissoes da janela do painel. Sem isto o webview nao pode ouvir eventos e a telemetria nunca chega na interface.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+
+# Rust e o sidecar compilado
+src-tauri/target/
+src-tauri/binaries/
+src-tauri/gen/schemas/
+
+# .NET
+bridge/bin/
+bridge/obj/
+
+# Ferramentas locais
+.claude/
+.vscode/
+.idea/
+
+# Mockup de referencia, fora do build
+EVO Multimedia UI.html
+
+*.local
+.DS_Store
